@@ -4,6 +4,8 @@ import mongoose from 'mongoose'
 const serverSelectionTimeoutMS = 10000
 let connectionListenersRegistered = false
 let hasConnectedBefore = false
+let connectionPromise = null
+let connectionPromiseUri = null
 
 function registerConnectionListeners() {
   if (connectionListenersRegistered) return
@@ -29,19 +31,32 @@ function registerConnectionListeners() {
 export async function connectToDatabase(uri) {
   registerConnectionListeners()
 
-  try {
-    await mongoose.connect(uri, {
-      serverSelectionTimeoutMS,
-    })
-
-    console.info('MongoDB connected successfully.')
-
-  } catch {
-    console.error('MongoDB connection failed.')
-    throw new Error('MongoDB connection failed.')
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection
   }
 
-  return mongoose.connection
+  if (connectionPromise) {
+    if (connectionPromiseUri !== uri) {
+      throw new Error('MongoDB connection is already being established.')
+    }
+    return connectionPromise
+  }
+
+  connectionPromiseUri = uri
+  connectionPromise = mongoose.connect(uri, {
+    serverSelectionTimeoutMS,
+  }).then(() => {
+    console.info('MongoDB connected successfully.')
+    return mongoose.connection
+  }).catch(() => {
+    console.error('MongoDB connection failed.')
+    throw new Error('MongoDB connection failed.')
+  }).finally(() => {
+    connectionPromise = null
+    connectionPromiseUri = null
+  })
+
+  return connectionPromise
 }
 
 export function isDatabaseConnected() {

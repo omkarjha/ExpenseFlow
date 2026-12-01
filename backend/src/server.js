@@ -4,9 +4,18 @@ import { env } from './config/env.js'
 import { connectToDatabase } from './config/database.js'
 import { createApp } from './app.js'
 import dns from 'node:dns'
-dns.setServers(['8.8.8.8', '8.8.4.4'])
 
-const app = createApp({ frontendOrigin: env.frontendOrigin })
+// Preserve the existing local resolver behavior without overriding Vercel's resolver.
+if (process.env.VERCEL !== '1') {
+  dns.setServers(['8.8.8.8', '8.8.4.4'])
+}
+
+const app = createApp({
+  frontendOrigin: env.frontendOrigin,
+  databaseConnector: () => connectToDatabase(env.mongodbUri),
+})
+
+export default app
 
 export async function startServer() {
   await connectToDatabase(env.mongodbUri)

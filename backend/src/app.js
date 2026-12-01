@@ -5,8 +5,9 @@ import { createApiRouter } from './routes/api.routes.js'
 import errorHandler from './middleware/errorHandler.js'
 import notFoundHandler from './middleware/notFoundHandler.js'
 import { createAuthRouter } from './routes/auth.routes.js'
+import ApiError from './utils/ApiError.js'
 
-export function createApp({ frontendOrigin = process.env.FRONTEND_ORIGIN ?? 'http://127.0.0.1:5173', authOptions, registrationOptions, expenseOptions, categoryOptions, approvalOptions, auditLogOptions, userOptions } = {}) {
+export function createApp({ frontendOrigin = process.env.FRONTEND_ORIGIN ?? 'http://127.0.0.1:5173', databaseConnector, authOptions, registrationOptions, expenseOptions, categoryOptions, approvalOptions, auditLogOptions, userOptions } = {}) {
   const app = express()
 
   app.disable('x-powered-by')
@@ -19,6 +20,18 @@ export function createApp({ frontendOrigin = process.env.FRONTEND_ORIGIN ?? 'htt
     methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   }))
+
+  if (databaseConnector) {
+    app.use(async (_request, _response, next) => {
+      try {
+        await databaseConnector()
+        return next()
+      } catch {
+        return next(new ApiError(503, 'SERVICE_UNAVAILABLE', 'The service is temporarily unavailable.'))
+      }
+    })
+  }
+
   app.use(express.json({ limit: '1mb' }))
 
   app.use('/api/auth', createAuthRouter({ frontendOrigin, registrationOptions, ...authOptions }))
