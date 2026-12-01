@@ -1,0 +1,21 @@
+.finance-expenses { min-width: 0; }
+.finance-overview-section { min-width: 0; border-top: 1px solid var(--border); padding-top: 1rem; }
+.finance-overview-section__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+.finance-overview-section__heading h2 { margin: 0; font: 700 1.1rem var(--font-brand-heading); }
+.finance-overview-section__heading p { margin: .35rem 0 0; color: var(--muted-foreground); line-height: 1.45; }
+.finance-count { display: inline-grid; min-width: 2.75rem; min-height: 2.75rem; place-items: center; border: 1px solid var(--border); background: var(--surface); color: var(--primary); font: 700 1.1rem var(--font-brand-heading); font-variant-numeric: tabular-nums; }
+.finance-expense-table th:nth-child(1) { width: 15%; }
+.finance-expense-table th:nth-child(2) { width: 20%; }
+.finance-expense-table th:nth-child(3) { width: 14%; }
+.finance-expense-table th:nth-child(4) { width: 14%; }
+.finance-expense-table th:nth-child(5) { width: 13%; }
+.finance-expense-table th:nth-child(6) { width: 12%; }
+.finance-expense-table th:nth-child(7) { width: 12%; }
+.finance-expense-title { overflow-wrap: anywhere; font-weight: 650; }
+.finance-queue-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.finance-queue-filters input, .finance-queue-filters select { width: 100%; min-width: 0; min-height: 2.75rem; border: 1px solid var(--input); border-radius: var(--radius-control); padding: .55rem .7rem; background: var(--surface); color: var(--foreground); }
+.finance-payment-action { display: grid; max-width: 32rem; gap: .6rem; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+.finance-payment-action label { font-weight: 650; }
+.finance-payment-action label span { color: var(--muted-foreground); font-weight: 400; }
+.finance-payment-action input { min-height: 2.75rem; width: 100%; border: 1px solid var(--input); border-radius: var(--radius-control); padding: .55rem .7rem; background: var(--surface); color: var(--foreground); }
+@media (max-width: 48rem) { .finance-queue-filters { grid-template-columns: 1fr; } }

@@ -1,0 +1,31 @@
+.manager-expenses { min-width: 0; }
+.manager-overview-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-block: 1px solid var(--border); padding: 1rem 0; }
+.manager-overview-summary h2 { margin: 0; font-family: var(--font-brand-heading); font-size: 1.08rem; }
+.manager-overview-summary p { margin: .35rem 0 0; color: var(--muted-foreground); }
+.manager-overview-summary strong { color: var(--primary); font: 700 1.8rem var(--font-brand-heading); font-variant-numeric: tabular-nums; }
+.manager-expense-table th:nth-child(1) { width: 15%; }
+.manager-expense-table th:nth-child(2) { width: 22%; }
+.manager-expense-table th:nth-child(3) { width: 14%; }
+.manager-expense-table th:nth-child(4) { width: 15%; }
+.manager-expense-table th:nth-child(5) { width: 13%; }
+.manager-expense-table th:nth-child(6) { width: 12%; }
+.manager-expense-table th:nth-child(7) { width: 9%; }
+.manager-expense-table td { min-height: 2.75rem; }
+.manager-expense-title { overflow-wrap: anywhere; font-weight: 650; }
+.manager-date-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.manager-team-filters { grid-template-columns: minmax(10rem, .7fr) 1.3fr; }
+.manager-team-filters .manager-date-filters { border: 0; padding: 0; }
+.manager-review-detail { max-width: 60rem; }
+.manager-review-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.1rem; }
+.manager-review-actions form { display: grid; flex: 1 1 20rem; gap: .55rem; }
+.manager-review-actions label { font-weight: 650; }
+.manager-review-actions label span { color: var(--muted-foreground); font-weight: 400; }
+.manager-review-actions textarea { min-height: 7rem; width: 100%; border: 1px solid var(--input); border-radius: var(--radius-control); padding: .7rem; background: var(--surface); color: var(--foreground); resize: vertical; }
+.manager-review-actions__counter { margin: 0; color: var(--muted-foreground); text-align: right; font-size: .85rem; }
+.manager-review-history-note { margin: 1.25rem 0 0; border-top: 1px solid var(--border); padding-top: .75rem; color: var(--muted-foreground); font-size: .9rem; }
+@media (max-width: 48rem) {
+  .manager-date-filters, .manager-team-filters { grid-template-columns: 1fr; }
+  .manager-team-filters .manager-date-filters { padding: 0; }
+  .manager-overview-summary { align-items: flex-start; }
+  .manager-review-actions { display: grid; }
+}
